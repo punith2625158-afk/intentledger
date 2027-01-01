@@ -1,10 +1,11 @@
 """Run manually with Playwright and Chromium installed."""
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch()
+    browser = pw.chromium.launch(channel=os.getenv('BROWSER_CHANNEL'))
     for width in (390, 1366):
         page = browser.new_page(viewport={'width': width, 'height': 850})
         errors = []
