@@ -1,5 +1,5 @@
 # IntentLedger AI
-A browser-based simulator for reviewing an agent’s file-sharing plan before it runs. Built for the Future of Computing track at the Future Fair.
+A browser-based simulator for reviewing an agent’s file-sharing plan before it runs.
 
 ## Try it
 Open dist/index.html in a browser after downloading and extracting the source. No dependencies, accounts, keys or network requests are required. For static hosting, serve the dist directory.
