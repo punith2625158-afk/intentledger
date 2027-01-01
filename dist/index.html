@@ -5,9 +5,47 @@ header,.row,nav,button,.tabs{display:flex;align-items:center;gap:10px}header{bac
 .layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;margin-top:26px}section,article{background:white;border-radius:15px;border:1px solid var(--line);box-shadow:0 2px 4px #15253a05;overflow:hidden}.pad{padding:20px 22px}.rule{border-bottom:1px solid var(--line)}label{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}input{accent-color:var(--green);height:17px;width:17px;margin:0}.muted{color:#647487;font-weight:500;font-size:14px}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#005c50}.wide{width:100%;margin-top:15px;min-height:44px}.step{margin-top:9px;gap:6px}.step select{flex:1;min-width:0;padding-left:10px;font-weight:500}.step button{padding:4px 6px}.num{font:13px monospace;color:#57677b}.canvas{background-color:#102133;background-image:radial-gradient(#314255 1px,transparent 1px);background-size:18px 18px;color:white;padding:18px 20px 14px}.canvas button{background:#213447;border:1px solid #415061;color:white;min-height:32px;padding:6px 10px}.canvas button:hover{background:#354e60}.canvas button.chosen{background:#e5fcf7;color:#073d39}.canvas small{color:#c2cfde}.canvas svg{display:block;width:100%;margin:4px auto;max-height:345px}.legend{gap:17px;flex-wrap:wrap}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.badge{font-size:14px;font-weight:650;border-radius:24px;background:#e2f7ef;color:#006650;padding:4px 11px}.Blocked{background:#ffebe9;color:#ab2e24}.Incomplete{background:#fff2cf;color:#815700}.result{margin-top:18px}.result p{font-size:15px}.split{justify-content:space-between;flex-wrap:wrap}.wrap{flex-wrap:wrap}.tabs{gap:4px}.timeline{border-top:1px solid #34475b;margin-top:12px;padding-top:14px}.timeline input{flex:1;min-width:40px;accent-color:#50d6b8}dialog{max-width:min(520px,94%);width:520px;padding:24px;border:0;border-radius:16px;color:inherit}dialog::backdrop{background:#07162688}dialog p{margin-bottom:16px}.entry{border-bottom:1px solid var(--line);padding:15px 0}.ico{width:18px;height:18px;flex-shrink:0}.file{font-size:14px}.sub{font-size:13px;letter-spacing:.08em;font-weight:650;color:#657386;text-transform:uppercase;margin-top:16px}.graph{min-width:0}.mobile{display:none}
 @media(max-width:960px){.layout{grid-template-columns:310px minmax(0,1fr);gap:14px}.pad{padding:16px}.canvas{padding:14px}.canvas .row{flex-wrap:wrap}header{gap:12px}.desktop{display:none}}
 @media(max-width:780px){.layout{display:flex;flex-direction:column}.graph{order:-1}.canvas{padding:12px}.intro{align-items:start;flex-direction:column}.intro select{width:100%;margin:8px 0 0}.brand{font-size:18px}header{padding:0 4%;height:60px;gap:4px}nav{margin-left:auto;gap:0}nav button,header button{padding:6px;font-size:13px}header .end{margin-left:0}main{margin:22px auto}h1{font-size:26px}h2{font-size:16px}.mobile{display:flex}.legend{gap:10px}.legend small{font-size:12px}.tabs button{font-size:13px}.canvas svg{max-height:none}.canvas .timeline{flex-wrap:nowrap}.result{margin-top:12px}.layout{margin-top:16px}}
+
+#lab{margin-top:20px}#lab label{display:block;font-weight:600;margin:14px 0 5px}
+#lab input,#lab textarea{display:block;width:100%;padding:10px;font:15px/1.5 monospace;color:inherit;background:#f7fafb;border:1px solid #b9c9d2;border-radius:7px;margin-top:5px}
+#lab .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#lab .row{flex-wrap:wrap}#lab button{margin-top:12px}#lab small{display:block}
+#report,#evidence{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+#report:not(:empty){padding:16px;background:#edf5f4;border-radius:8px}
+@media(max-width:700px){#lab .pair{grid-template-columns:1fr;gap:0}#lab input,#lab textarea{font-size:16px}}
 </style>
 <header><div class="brand row"><svg width="32" height="36" viewBox="0 0 32 36"><path fill="#007764" d="M16 1 31 7v10Q31 28 16 35 1 28 1 17V7Z"/><path fill="none" stroke="white" stroke-width="2.6" d="m8 17 6 6 10-12"/></svg>IntentLedger<span class="desktop">AI</span></div><nav><button class="active" onclick="document.querySelector('dialog').close()">Simulator</button><button onclick="ledger()">Run history</button></nav><button class="end plain" onclick="help()" aria-label="Help"><span style="font-size:18px">ⓘ</span><span class="desktop">How it works</span></button></header>
 <main><div class="row intro"><div><h1>Access simulator</h1><p>See who gains access before an agent changes your files.</p></div><select class="end" aria-label="Scenario" id="scenario" onchange="loadScenario(+this.value)"></select></div>
-<div class="layout"><section id="controls"></section><div class="graph"><article><div class="row pad split"><h2>Access map</h2><span id="status" role="status"></span></div><div class="canvas"><div class="row split"><div class="tabs" id="modes"></div><small id="counter"></small></div><div id="map"></div><div class="row legend"><small><i style="background:#51dbbb"></i>Allowed</small><small><i style="background:#ff8378"></i>Exposed</small><small><i style="background:#91a6bb"></i>Private</small></div><div id="timeline" class="row timeline"></div></div><div class="pad row split"><span id="caption" class="file"></span><button onclick="exportRun()">Export JSON</button></div></article><article class="result pad" id="result" aria-live="polite"></article><button class="mobile wide" onclick="document.querySelector('#controls').scrollIntoView()">Edit plan and permissions</button></div></div></main>
+<p><a href="#lab" style="color:#006857">Review multiple recipients and nested folders ↓</a></p><div class="layout"><section id="controls"></section><div class="graph"><article><div class="row pad split"><h2>Access map</h2><span id="status" role="status"></span></div><div class="canvas"><div class="row split"><div class="tabs" id="modes"></div><small id="counter"></small></div><div id="map"></div><div class="row legend"><small><i style="background:#51dbbb"></i>Allowed</small><small><i style="background:#ff8378"></i>Exposed</small><small><i style="background:#91a6bb"></i>Private</small></div><div id="timeline" class="row timeline"></div></div><div class="pad row split"><span id="caption" class="file"></span><button onclick="exportRun()">Export JSON</button></div></article><article class="result pad" id="result" aria-live="polite"></article><button class="mobile wide" onclick="document.querySelector('#controls').scrollIntoView()">Edit plan and permissions</button></div></div><section class="pad" id="lab">
+<div class="row split"><h2>Multi-person review</h2><button id="example">Reset example</button></div>
+<p>Simulate a handoff across nested folders. Each run starts empty. Only listed pairs may ever have access, including access to folders.</p>
+<div class="pair">
+<label>People<input id="people" value="Alex, Mira"></label>
+<label>Files and folders<input id="assets" value="Atlas, Reports, Brief.pdf, Budget.xlsx"></label></div>
+<label>Sharing instructions
+<textarea rows="5" id="request" maxlength="4096">Alex must receive Brief.pdf
+Alex may read Atlas
+Alex may read Reports
+Alex must not see Budget.xlsx
+Mira must receive Budget.xlsx</textarea></label>
+<small>One clause per line. Use exact names with “must receive”, “may read” or “must not see”. Unlisted pairs stay private.</small>
+<button id="draft" class="primary">Draft rules locally</button>
+<div id="evidence" role="status"></div>
+<div class="pair">
+<div><label>Allowed pairs<textarea id="pairs" rows="5"></textarea></label>
+<label>Required pairs<textarea id="goals" rows="3"></textarea></label>
+<small>Review or edit the draft. The checker uses these two lists as the complete policy.</small></div>
+<div><label>Proposed steps<textarea id="steps" rows="9" maxlength="5000">attach Brief.pdf Reports
+attach Budget.xlsx Reports
+attach Reports Atlas
+grant Atlas Alex
+revoke Atlas Alex
+grant Brief.pdf Alex
+grant Budget.xlsx Mira</textarea></label>
+<small>attach / detach child parent · grant / revoke resource person</small></div></div>
+<div class="row"><button id="check" class="primary">Check plan</button><button id="saveTrace" disabled>Export trace</button></div>
+<div id="report" aria-live="polite"></div>
+</section>
+</main>
 <dialog><div class="row split"><h2 id="heading"></h2><button onclick="this.closest('dialog').close()" aria-label="Close">×</button></div><div id="body"></div></dialog>
-<script src="engine.js"></script><script src="app.js"></script></html>
+<script src="engine.js"></script><script src="app.js"></script><script src="model.js"></script><script src="intent.js"></script><script src="policy.js"></script><script src="review.js"></script></html>

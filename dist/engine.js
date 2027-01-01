@@ -8,7 +8,7 @@ const presets = [
  ['Direct delivery',[5],[true,false,false]]
 ];
 function simulate(plan,allowed,goal=0){
- if(!Array.isArray(plan)||!Array.isArray(allowed)||allowed.length!==3||!docs.every((_,i)=>typeof allowed[i]==='boolean')||!Number.isInteger(goal)||!docs[goal])throw Error('Invalid policy');
+ if(!Array.isArray(plan)||plan.length>10||!Array.isArray(allowed)||allowed.length!==3||!docs.every((_,i)=>typeof allowed[i]==='boolean')||!Number.isInteger(goal)||!docs[goal])throw Error('Invalid policy');
  const folder=[false,false,false], direct=[false,false,false], moved=[0,0,0], frames=[], violations=[];
  let shared=0;
  function capture(step){
@@ -33,7 +33,8 @@ function simulate(plan,allowed,goal=0){
  return {frames,violations,met,status:violations.length?'Blocked':met?'Passed':'Incomplete'};
 }
 // Minimize omitted actions while preserving order. Direct delivery is an optional final action.
-function repair(plan,allowed,goal){
+function repair(plan,allowed,goal=0){
+ simulate(plan,allowed,goal);
  if(!allowed[goal])return null;
  if(plan.length>10)throw Error('Use at most ten steps');
  let best=null,cost=Infinity;
