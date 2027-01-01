@@ -1,6 +1,12 @@
 # IntentLedger AI
 A browser-based simulator for reviewing an agent’s file-sharing plan before it runs.
 
+## Live demo
+
+**[Open IntentLedger AI in your browser](https://intentledger-lab.fitpeacock64.chatgpt.site/)** — no account or installation required to try the simulator.
+
+For a quick judge walkthrough, choose **Temporary access** to see why a final-state-only check can miss a disclosure. Then open **Review multiple recipients and nested folders** and select **Check plan** to inspect the access path and replay-verified revision.
+
 ## Try it
 Open dist/index.html in a browser after downloading and extracting the source. No dependencies, accounts, keys or network requests are required. For static hosting, serve the dist directory.
 
