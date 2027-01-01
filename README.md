@@ -7,6 +7,8 @@ A browser-based simulator for reviewing an agent’s file-sharing plan before it
 
 For a quick judge walkthrough, choose **Temporary access** to see why a final-state-only check can miss a disclosure. Then open **Review multiple recipients and nested folders** and select **Check plan** to inspect the access path and replay-verified revision.
 
+[Future Fair presentation (PowerPoint)](https://intentledger.vercel.app/IntentLedger_Future_Fair.pptx) · [View slides as PDF](https://intentledger.vercel.app/IntentLedger_Future_Fair.pdf)
+
 ## Try it
 Open dist/index.html in a browser after downloading and extracting the source. No dependencies, accounts, keys or network requests are required. For static hosting, serve the dist directory.
 
