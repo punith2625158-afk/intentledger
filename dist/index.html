@@ -8,7 +8,8 @@ header,.row,nav,button,.tabs{display:flex;align-items:center;gap:10px}header{bac
 
 #lab{margin-top:20px}#lab label{display:block;font-weight:600;margin:14px 0 5px}
 #lab input,#lab textarea{display:block;width:100%;padding:10px;font:15px/1.5 monospace;color:inherit;background:#f7fafb;border:1px solid #b9c9d2;border-radius:7px;margin-top:5px}
-#lab .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#lab input{height:auto;min-height:44px}#lab input:focus-visible,#lab textarea:focus-visible{outline:3px solid #30b79c;outline-offset:2px}
+#lab .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 #lab .row{flex-wrap:wrap}#lab button{margin-top:12px}#lab small{display:block}
 #report,#evidence{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
 #report:not(:empty){padding:16px;background:#edf5f4;border-radius:8px}
@@ -34,7 +35,7 @@ Mira must receive Budget.xlsx</textarea></label>
 <div class="pair">
 <div><label>Allowed pairs<textarea id="pairs" rows="5"></textarea></label>
 <label>Required pairs<textarea id="goals" rows="3"></textarea></label>
-<small>Review or edit the draft. The checker uses these two lists as the complete policy.</small></div>
+<small>Review or edit the draft. These two lists are authoritative for the simulation. Manual edits can override the instructions.</small></div>
 <div><label>Proposed steps<textarea id="steps" rows="9" maxlength="5000">attach Brief.pdf Reports
 attach Budget.xlsx Reports
 attach Reports Atlas

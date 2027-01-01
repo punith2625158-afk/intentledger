@@ -23,10 +23,27 @@ with sync_playwright() as pw:
             page.click('#saveTrace')
         trace=json.loads(download.value.path().read_text())
         assert trace['best']['verified']['status']=='Passed'
+        assert trace['optimal'] is True
+        assert 'minimum within modeled edits' in report
+        # A change that bypasses the usual input event must still invalidate export.
+        page.evaluate("document.querySelector('#steps').value='grant Budget.xlsx Alex'")
+        page.click('#saveTrace')
+        assert page.is_disabled('#saveTrace')
+        assert 'Inputs changed' in page.inner_text('#report')
+        page.click('#example')
         page.fill('#request','Alex must receive Brief.pdf; Alex must not see Brief.pdf')
         assert page.is_disabled('#saveTrace') and not page.input_value('#pairs')
         page.click('#draft')
         assert 'Conflicting' in page.inner_text('#evidence')
+        page.click('#example')
+        page.fill('#request','Alex may read Brief.pdf\n\nAlex must receive Brief.pdf')
+        page.click('#draft')
+        assert page.input_value('#goals')=='Alex Brief.pdf'
+        page.fill('#assets','A, A.')
+        page.fill('#request','Alex must receive A.')
+        page.click('#draft')
+        assert 'Ambiguous' in page.inner_text('#evidence')
+        assert not page.input_value('#pairs')
         page.click('#example')
         page.fill('#steps','grant Brief.pdf Alex\ngrant Budget.xlsx Mira')
         page.click('#check')

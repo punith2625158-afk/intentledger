@@ -15,17 +15,28 @@ function draftIntent(text,c) {
     allowed:/^((may|can) (read|see|receive|access)|(is allowed|is permitted) to (read|see|receive|access))$/,
     private:/^((must not|must never|may not|cannot|can never) (read|see|receive|access)|is forbidden to see|is denied access to)$/
   };
+  if(typeof text!=='string'||text.length>4096) throw Error('Use at most 4,096 characters.');
   const labels=new Map(), evidence=[];
   for(const raw of text.trim().split(/[;\n]/)) {
-    const parts=raw.trim().replace(/\.$/,'').split(/\s+/);
-    const p=parts.shift(), r=parts.pop(), phrase=parts.join(' ').toLowerCase();
+    if(!raw.trim()) continue;
+    const parts=raw.trim().split(/\s+/);
+    const p=parts.shift(), token=parts.pop(), phrase=parts.join(' ').toLowerCase();
+    let r=token;
+    if(token?.endsWith('.')) {
+      const bare=token.slice(0,-1);
+      if(c.resources.includes(token)&&c.resources.includes(bare))
+        throw Error('Ambiguous resource '+token+'. Use a manual policy or rename one resource.');
+      if(!c.resources.includes(token)&&c.resources.includes(bare)) r=bare;
+    }
     const pair=p+' '+r, expected=Object.keys(guards).find(k=>guards[k].test(phrase));
     if(!expected||!c.principals.includes(p)||!c.resources.includes(r))
       throw Error('Clarify line '+(evidence.length+1)+'. Use one known person and resource per clause.');
     const {label,score}=predict(phrase);
     if(label!==expected||score<0.60) throw Error('Uncertain wording. Try must receive, may read or must not see.');
-    if(labels.has(pair)&&labels.get(pair)!==label) throw Error('Conflicting instructions for '+pair);
-    labels.set(pair,label);
+    const previous=labels.get(pair);
+    if(previous&&previous!==label&&(previous==='private'||label==='private'))
+      throw Error('Conflicting instructions for '+pair);
+    labels.set(pair,previous==='required'?'required':label);
     evidence.push({source:raw.trim(),pair,label});
   }
   const select=fn=>[...labels].filter(([,v])=>fn(v)).map(([k])=>k);

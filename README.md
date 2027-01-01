@@ -26,10 +26,10 @@ The original map uses deterministic rules and simulated plans. It does not conne
 Use **Review multiple recipients and nested folders** below the heading. The original three-file map and its history remain separate. In the example, select **Check plan**. Alex sees Budget.xlsx through Atlas and Reports at step 4. Revocation at step 5 ends access but leaves the incident in the trace. Inspect the revised steps and export the JSON to see both simulations.
 
 - Write one clause per line, such as “Alex must receive Brief.pdf”, “Mira may read Reports” or “Alex must not see Budget.xlsx”. Names are case sensitive. Use a single resource per clause. Changing instructions invalidates earlier rules and results.
-- A local logistic regression classifier uses binary word and word-pair features. A closed grammar must agree with the prediction and the largest model score must reach 0.60. This heuristic threshold is uncalibrated. Unsupported language or conflicting labels require clarification. Check both lists manually before simulating. A manual edit supersedes the draft.
+- A local logistic regression classifier uses binary word and word-pair features. A closed grammar must agree with the prediction and the largest model score must reach 0.60. This heuristic threshold is uncalibrated. Unsupported language or contradictory permissions require clarification. Compatible allowed and required clauses merge into the stronger required rule. Blank lines are permitted. Names that differ only by a trailing period require disambiguation. Check both lists manually before simulating. A manual edit supersedes the draft.
 - Only explicitly allowed person-resource pairs can be visible. Include folders too. Required pairs must remain visible at completion. The graph starts empty and allows multiple parents. Attach and detach change one edge. Grant and revoke change one direct grant. Access through another path survives. Cycles invalidate the plan.
-- The planner tracks safe prefixes by edge set, keeping the fewest omissions per state. It can delete original steps and append direct grants for missing required pairs, omitting redundant grants covered by a required ancestor. Each edit costs one. It replays candidates before displaying a revision. Optimality applies within these edit rules on completed searches only. It cannot guarantee preservation of other side effects.
-- Limits are 16 principals, 16 resources, 32 steps, 12,000 prefix expansions and a 24,000 combined visit limit during completion. A search cutoff withholds a revision. The browser uses JavaScript. Python independently checks the implementation offline. Neither connects to real accounts. Exports include typed content and are unsigned.
+- The planner first establishes an upper bound from candidate repairs, then tracks safe prefixes by edge set, keeping the fewest omissions per state and pruning prefixes that cannot improve the incumbent. It can delete original steps and append direct grants for missing required pairs, omitting redundant grants covered by a required ancestor. Each edit costs one. It replays candidates before displaying a revision. Optimality applies within these edit rules on completed searches only. It cannot guarantee preservation of other side effects.
+- Limits are 16 principals, 16 resources, 32 steps, 12,000 prefix expansions and a 24,000 combined visit limit during completion. A search cutoff may return a replay-verified passing revision, explicitly marked as having unproven minimum cost. If none was found, it withholds a revision. The browser uses JavaScript. Python independently checks the implementation offline. Neither connects to real accounts. Exports include typed content and are unsigned.
 
 ## Reproduce the checks
 
@@ -37,6 +37,7 @@ Run these from the repository root with Node 20+ and Python 3.10+.
 
     node test.js
     node verification/check.js
+    node verification/stress.js
     python -m unittest discover -s verification
     python verification/crosscheck.py
 

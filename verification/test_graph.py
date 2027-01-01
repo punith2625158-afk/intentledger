@@ -42,7 +42,7 @@ class GraphTests(unittest.TestCase):
         for _ in range(1200):
             allowed = rng.sample(pairs,rng.randint(2,6))
             cases.append(dict(resources=list('abc'),principals=list('PQ'),allowed=allowed,
-                              required=allowed[:2],plan=rng.choices(actions,k=rng.randrange(8))))
+                              required=allowed[:rng.randint(1,len(allowed))],plan=rng.choices(actions,k=rng.randrange(8))))
         node = """const P=require('./dist/policy');
         console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(P.solve)))"""
         results = json.loads(subprocess.check_output(['node','-e',node],input=json.dumps(cases),
@@ -58,6 +58,7 @@ class GraphTests(unittest.TestCase):
                 for i,frame in enumerate(actual['frames']):
                     self.assertEqual(frame,[' '.join(x) for x in reference(c,c['plan'][:i])['visible']])
                 if ref['status']!='Passed':
+                    self.assertTrue(result['optimal'])
                     b = result['best']
                     self.assertEqual(reference(c,b['plan'])['status'],'Passed')
                     self.assertEqual(b['cost'],len(b['removed'])+len(b['appended']))

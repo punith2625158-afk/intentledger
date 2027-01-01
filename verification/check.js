@@ -29,3 +29,25 @@ for(const [label,phrases] of Object.entries(examples))
      assert.equal(d.evidence[1].label,label);
    }
 console.log('Graph boundaries, ambiguity and 72 controlled clauses passed');
+
+// Reproduced defects.
+const punctuation={...c,resources:['A','A.','B']};
+assert.throws(()=>ctx.draftIntent('Alex must receive A.',punctuation),/ambiguous/i);
+assert.equal(ctx.draftIntent('Alex must receive A.',{...c,resources:['A.','B']}).required[0],'Alex A.');
+assert.equal(ctx.draftIntent('Alex may read A\n\nAlex must receive A',c).required[0],'Alex A');
+assert.throws(()=>P.audit({...c,plan:Array(2)}),/lists of text/);
+assert.throws(()=>P.audit({...c,resources:['A\n','B','C'],allowed:['Alex A\n'],required:['Alex A\n']}),/unique names/);
+const names=Array.from({length:16},(_,i)=>'R'+i);
+const long={resources:names,principals:['Alex'],allowed:['Alex R0'],required:['Alex R0'],
+    plan:names.slice(2).map(r=>'attach '+r+' R1').concat('grant R0 Alex','grant R1 Alex')};
+const repaired=P.solve(long);
+assert.equal(repaired.best?.cost,1);
+assert.equal(repaired.optimal,true);
+assert.equal(repaired.best.verified.status,'Passed');
+const harder={...long,plan:names.slice(1).map(r=>'attach '+r+' R0').concat('grant R0 Alex')};
+const uncertain=P.solve(harder);
+assert.equal(uncertain.optimal,false);
+assert.ok(uncertain.best && uncertain.best.verified.status==='Passed');
+assert.equal(P.audit({...harder,plan:uncertain.best.plan}).status,'Passed');
+assert.match(uncertain.reason,/may not be minimal/);
+console.log('Filename ambiguity, compatible clauses, invalid arrays, search pruning and verified cutoff fallback passed');
